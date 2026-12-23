@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тибетская чаша — Генератор лупа</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #12100e;
+      color: #e8dcc8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e1a16;
+      border: 1px solid #3d3224;
+      border-radius: 16px;
+      padding: 28px;
+      width: 360px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    }
+    h2 { margin: 0 0 6px; color: #d4af37; font-weight: 500; }
+    p.sub { margin: 0 0 20px; font-size: 13px; color: #9c8f7d; }
+    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #c4b59e; }
+    select, input[type="range"] {
+      width: 100%;
+      background: #12100e;
+      color: #e8dcc8;
+      border: 1px solid #3d3224;
+      border-radius: 8px;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .buttons { display: flex; gap: 10px; margin-top: 22px; }
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.9; }
+    #playBtn { background: #d4af37; color: #12100e; }
+    #dlBtn { background: #2e271f; color: #e8dcc8; border: 1px solid #4a3d2d; }
+    .status { margin-top: 14px; font-size: 12px; text-align: center; color: #8c7f6d; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Тибетская чаша</h2>
+    <p class="sub">Бесшовный стерео-луп (аддитивный синтез)</p>
+
+    <label>Основная частота (Тон чаши)</label>
+    <select id="freq">
+      <option value="136.1">136.1 Гц — Ом (глубокая медитация)</option>
+      <option value="174">174 Гц — Низкая, заземляющая</option>
+      <option value="220">220 Гц — Ля (сбалансированная)</option>
+      <option value="256">256 Гц — До (ясная)</option>
+      <option value="432">432 Гц — Высокая, звенящая</option>
+    </select>
+
+    <label>Длина лупа (сек)</label>
+    <select id="duration">
+      <option value="12">12 секунд</option>
+      <option value="16" selected>16 секунд</option>
+      <option value="24">24 секунды</option>
+    </select>
+
+    <label>Интенсивность удара (в начале цикла)</label>
+    <input type="range" id="strike" min="0" max="1" step="0.05" value="0.45">
+
+    <div class="buttons">
+      <button id="playBtn">▶ Играть луп</button>
+      <button id="dlBtn">⬇ Скачать .wav</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const SAMPLE_RATE = 44100;
+    let audioCtx = null;
+    let sourceNode = null;
+    let isPlaying = false;
+
+    function generateBowlLoop() {
+      const baseFreq = parseFloat(document.getElementById('freq').value);
+      const duration = parseInt(document.getElementById('duration').value, 10);
+      const strikeAmt = parseFloat(document.getElementById('strike').value);
+      const numSamples = SAMPLE_RATE * duration;
+
+      const left = new Float32Array(numSamples);
+      const right = new Float32Array(numSamples);
+
+      // Привязываем частоту к 1/duration, чтобы фаза идеально сошлась на стыке лупа
+      const snap = (f) => Math.round(f * duration) / duration;
+
+      // Обертоны поющей чаши: [множитель, биения (Гц), громкость дрона, затухание удара, панорама]
+      const partials = [
+        { ratio: 1.000, beat: 0.75,  droneAmp: 0.50, strikeAmp: 0.55, decay: 0.35, pan: 0.25 },
+        { ratio: 2.756, beat: 1.375, droneAmp: 0.24, strikeAmp: 0.35, decay: 0.50, pan: -0.35 },
+        { ratio: 5.404, beat: 2.125, droneAmp: 0.09, strikeAmp: 0.20, decay: 0.85, pan: 0.45 },
+        { ratio: 8.933, beat: 3.00,  droneAmp: 0.02, strikeAmp: 0.10, decay: 1.40, pan: -0.50 }
+      ];
+
+      const swellFreq = 2 / duration; // 2 плавных «раскручивания» обода за цикл
+
+      for (let p of partials) {
+        const f1 = snap(baseFreq * p.ratio);
+        const f2 = snap(baseFreq * p.ratio + p.beat);
+        const w1 = 2 * Math.PI * f1;
+        const w2 = 2 * Math.PI * f2;
+
+        // Стерео-распределение пары частот для объема
+        const lGain1 = 0.5 - p.pan * 0.35, rGain1 = 0.5 + p.pan * 0.35;
+        const lGain2 = 0.5 + p.pan * 0.35, rGain2 = 0.5 - p.pan * 0.35;
+
+        for (let i = 0; i < numSamples; i++) {
+          const t = i / SAMPLE_RATE;
+
+          // 1. Непрерывное пение чаши (трение ободом)
+          const swell = 0.65 + 0.35 * Math.sin(2 * Math.PI * swellFreq * t - Math.PI / 2);
+          const s1 = Math.sin(w1 * t);
+          const s2 = Math.sin(w2 * t);
+          const droneL = (s1 * lGain1 + s2 * lGain2) * p.droneAmp * swell;
+          const droneR = (s1 * rGain1 + s2 * rGain2) * p.droneAmp * swell;
+
+          // 2. Мягкий удар в начале цикла с бесшовным переносом хвоста затухания
+          let strikeEnv = 0;
+          if (strikeAmt > 0) {
+            for (let k = 0; k < 4; k++) {
+              const dt = t + k * duration;
+              const attack = 1 - Math.exp(-dt / 0.018); // мягкая фетровая колотушка (18 мс)
+              strikeEnv += attack * Math.exp(-p.decay * dt);
+            }
+          }
+          const hitL = (s1 * lGain1 + s2 * lGain2) * p.strikeAmp * strikeAmt * strikeEnv;
+          const hitR = (s1 * rGain1 + s2 * rGain2) * p.strikeAmp * strikeAmt * strikeEnv;
+
+          left[i] += droneL + hitL;
+          right[i] += droneR + hitR;
+        }
+      }
+
+      // Мягкая нормализация и сатурация, чтобы не было клиппинга
+      let maxAmp = 0;
+      for (let i = 0; i < numSamples; i++) {
+        maxAmp = Math.max(maxAmp, Math.abs(left[i]), Math.abs(right[i]));
+      }
+      const norm = maxAmp > 0 ? 0.85 / maxAmp : 1;
+      for (let i = 0; i < numSamples; i++) {
+        left[i] = Math.tanh(left[i] * norm);
+        right[i] = Math.tanh(right[i] * norm);
+      }
+
+      return { left, right, duration, numSamples };
+    }
+
+    function encodeWAV(left, right, numSamples) {
+      const buffer = new ArrayBuffer(44 + numSamples * 4);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 4, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 2, true); // Stereo
+      view.setUint32(24, SAMPLE_RATE, true);
+      view.setUint32(28, SAMPLE_RATE * 4, true);
+      view.setUint16(32, 4, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 4, true);
+
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++) {
+        const l = Math.max(-1, Math.min(1, left[i])) * 32767;
+        const r = Math.max(-1, Math.min(1, right[i])) * 32767;
+        view.setInt16(offset, l, true);
+        view.setInt16(offset + 2, r, true);
+        offset += 4;
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function stopAudio() {
+      if (sourceNode) {
+        sourceNode.stop();
+        sourceNode.disconnect();
+        sourceNode = null;
+      }
+      isPlaying = false;
+      document.getElementById('playBtn').textContent = '▶ Играть луп';
+      document.getElementById('status').textContent = '';
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      if (isPlaying) {
+        stopAudio();
+        return;
+      }
+      document.getElementById('status').textContent = 'Генерация...';
+      setTimeout(() => {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const { left, right, numSamples } = generateBowlLoop();
+        const audioBuffer = audioCtx.createBuffer(2, numSamples, SAMPLE_RATE);
+        audioBuffer.copyToChannel(left, 0);
+        audioBuffer.copyToChannel(right, 1);
+
+        sourceNode = audioCtx.createBufferSource();
+        sourceNode.buffer = audioBuffer;
+        sourceNode.loop = true;
+        sourceNode.connect(audioCtx.destination);
+        sourceNode.start();
+
+        isPlaying = true;
+        document.getElementById('playBtn').textContent = '⏹ Стоп';
+        document.getElementById('status').textContent = 'Бесшовный луп воспроизводится';
+      }, 20);
+    });
+
+    document.getElementById('dlBtn').addEventListener('click', () => {
+      document.getElementById('status').textContent = 'Рендер WAV...';
+      setTimeout(() => {
+        const { left, right, numSamples } = generateBowlLoop();
+        const blob = encodeWAV(left, right, numSamples);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `tibetan_bowl_${document.getElementById('freq').value}Hz_${document.getElementById('duration').value}s.wav`;
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById('status').textContent = 'Файл .wav скачан!';
+      }, 20);
+    });
+
+    // Перезапуск при смене параметров, если уже играет
+    ['freq', 'duration', 'strike'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (isPlaying) {
+          stopAudio();
+          document.getElementById('playBtn').click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Silent Breath</string>
+
+    <!-- Navigation -->
+    <string name="nav_library">Библиотека</string>
+    <string name="nav_chain">Цепочка</string>
+    <string name="nav_routines">Мои программы</string>
+    <string name="nav_stats">Итоги</string>
+
+    <!-- Breathing phases -->
+    <string name="phase_label_1">Фаза 1 / 4</string>
+    <string name="phase_label_2">Фаза 2 / 4</string>
+    <string name="phase_label_3">Фаза 3 / 4</string>
+    <string name="phase_label_4">Фаза 4 / 4</string>
+    <string name="phase_label_transition">Переход</string>
+    <string name="phase_inhale">Вдох</string>
+    <string name="phase_hold">Задержка</string>
+    <string name="phase_exhale">Выдох</string>
+    <string name="phase_pause_reset">Пауза</string>
+    <string name="phase_breathe">Дышите</string>
+
+    <!-- Common Actions -->
+    <string name="action_start">Начать</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_resume">Продолжить</string>
+    <string name="action_skip">Пропустить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save_routine">Сохранить как программу</string>
+    <string name="action_back">Назад</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_remove">Удалить</string>
+    <string name="action_options">Параметры</string>
+    <string name="action_reset">Сбросить</string>
+    <string name="action_done">Готово</string>
+    <string name="action_ok">ОК</string>
+    <string name="action_end_session">Завершить сессию</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_duplicate">Дублировать</string>
+
+    <!-- Library Screen -->
+    <string name="library_brand_subtitle">Осознанное дыхание</string>
+    <string name="library_title">Библиотека</string>
+    <string name="library_search_hint">Поиск дыхательных техник…</string>
+    <string name="library_banner_title">Конструктор цепочки</string>
+    <string name="library_banner_subtitle">Выберите практики для плавной непрерывной сессии</string>
+    <string name="library_multi_select">Выбор нескольких</string>
+    <string name="library_chain_button">Цепочка (%1$s)</string>
+    <string name="library_delete_title">Удалить практику?</string>
+    <string name="library_delete_confirm">Вы уверены, что хотите удалить эту практику? Это действие нельзя отменить.</string>
+    <string name="library_create_practice">Создать практику</string>
+    <string name="library_my_empty_title">У вас пока нет своих практик</string>
+    <string name="library_my_empty_subtitle">Создайте уникальную дыхательную практику или импортируйте её из JSON</string>
+    <string name="cd_sound_mixer">Микшер звуков</string>
+    <string name="cd_profile">Профиль</string>
+    <string name="cd_search">Поиск</string>
+    <string name="cd_filter">Фильтр</string>
+    <string name="cd_selected">Выбрано</string>
+
+    <!-- Categories -->
+    <string name="cat_all">Все</string>
+    <string name="cat_my_practices">Мои практики</string>
+    <string name="cat_essentials">Базовые</string>
+    <string name="cat_pranayama">Пранаяма</string>
+    <string name="cat_traditions">Традиции</string>
+    <string name="cat_modern">Современные</string>
+    <string name="cat_applied">Прикладные</string>
+
+    <!-- Levels & Tags -->
+    <string name="level_beginner">Начальный</string>
+    <string name="level_intermediate">Средний</string>
+    <string name="level_advanced">Продвинутый</string>
+    <string name="level_custom">Пользовательский</string>
+    <string name="tag_down_regulate">Успокоение</string>
+    <string name="tag_deep_rest">Глубокий отдых</string>
+    <string name="tag_vitality">Бодрость</string>
+    <string name="tag_coherence">Когерентность</string>
+    <string name="tag_grounding">Заземление</string>
+    <string name="tag_balance">Баланс</string>
+
+    <!-- Metronome -->
+    <!-- Metronome UI -->
+    <string name="mixer_metronome_title">Metronome</string>
+    <string name="mixer_metronome_subtitle">Rhythmic pacing and session clicks</string>
+    <string name="mixer_metronome_bpm">Tempo (BPM): %1$d</string>
+    <string name="mixer_metronome_accent">Accent first beat</string>
+    <string name="mixer_metronome_mode_label">Mode</string>
+    <string name="mixer_metronome_sound_label">Click Sound</string>
+    <string name="mixer_metronome_volume_label">Metronome Volume</string>
+    <string name="mixer_metronome_start_test">Preview Metronome</string>
+    <string name="mixer_metronome_stop_test">Stop Test</string>
+
+    <string name="metronome_mode_free">Свободный темп</string>
+    <string name="metronome_mode_sync_1s">1 такт в секунду</string>
+    <string name="metronome_mode_sync_phase">Синхронизация по фазе</string>
+    <string name="metronome_sound_soft_click">Мягкий клик</string>
+    <string name="metronome_sound_wood">Деревянный клик</string>
+    <string name="metronome_sound_tick">Тиканье</string>
+    <string name="metronome_sound_soft_bell">Колокольчик</string>
+
+    <!-- Visual Settings -->
+    <string name="visual_title">Visuals</string>
+    <string name="visual_subtitle">Animation style and session color theme</string>
+    <string name="visual_style_shape_title">Path Shape</string>
+    <string name="visual_style_shape_desc">Closed path shape (triangle, square, lens) with tick marks and marker</string>
+    <string name="visual_style_graph_title">Pattern Graph</string>
+    <string name="visual_style_graph_desc">Line chart of one cycle with vertical cursor</string>
+    <string name="visual_style_ring_title">Segmented Ring</string>
+    <string name="visual_style_ring_desc">Ring split into phase arcs with active filling indicator</string>
+    <string name="visual_style_circle_title">Breathing Circle</string>
+    <string name="visual_style_circle_desc">Classic pulsing breathing circle</string>
+
+    <string name="theme_teal">Teal Sea</string>
+    <string name="theme_sand">Warm Sand</string>
+    <string name="theme_dusk">Dusk Lavender</string>
+    <string name="theme_forest">Forest Fog</string>
+    <string name="theme_mono_dark">Mono Dark</string>
+    <string name="theme_dark_green">Dark Emerald</string>
+
+    <string name="visual_show_cycle_graph">Show Cycle Graph</string>
+    <string name="visual_show_cycle_graph_hint">Display full cycle pattern during practice</string>
+    <string name="visual_cycle_level_notice">Path Shape, Pattern Graph and Segmented Ring show the full breathing cycle.</string>
+    <string name="visual_prep_timer_label">Setup Time Before Practice</string>
+    <string name="visual_prep_timer_hint">Countdown delay before starting practice</string>
+    <string name="visual_prep_seconds_format">%1$d sec</string>
+    <string name="visual_prep_disabled">No delay (0 sec)</string>
+    <string name="visual_prep_countdown">Get Ready: %1$d</string>
+    <string name="visual_reduce_motion">Reduce Motion</string>
+    <string name="visual_reduce_motion_hint">Simplify animations to save power</string>
+
+    <string name="phase_label_sec_short">%1$s · %2$d s</string>
+
+    <string name="error_dialog_title">Error</string>
+    <string name="error_empty_practice_chain">Practice has no playable phases</string>
+    <string name="error_invalid_practice_phases">All phases in selected practice have zero duration</string>
+    <string name="error_session_start_failed">Failed to start session: %1$s</string>
+
+    <!-- End-of-Phase Fade -->
+    <string name="mixer_end_fade_title">End-of-phase fade-out</string>
+    <string name="mixer_end_fade_subtitle">Smoothly reduces sound volume at phase end</string>
+    <string name="mixer_end_fade_duration_label">Fade duration</string>
+    <string name="mixer_end_fade_sec_format">%1$s sec</string>
+    <string name="mixer_end_fade_phases_label">Apply to phases</string>
+    <string name="phase_checkbox_inhale">Inhale</string>
+    <string name="phase_checkbox_hold_in">Hold (inhale)</string>
+    <string name="phase_checkbox_exhale">Exhale</string>
+    <string name="phase_checkbox_hold_out">Hold (exhale)</string>
+
+    <!-- Chain & Repeat -->
+    <string name="builder_duplicate">Duplicate</string>
+    <string name="builder_repeat_chain_label">Repeat chain</string>
+    <string name="builder_repeat_times_format">%1$d times</string>
+    <string name="builder_repeat_1x">1 time</string>
+    <string name="library_add_again">+1 Add again</string>
+    <string name="library_count_badge">%1$d×</string>
+
+    <!-- Ratio & Tempo (Task 4) -->
+    <string name="editor_mode_seconds">Seconds</string>
+    <string name="editor_mode_ratio">Ratio</string>
+    <string name="editor_shares_label">Phase shares (Inhale : Hold : Exhale : Hold)</string>
+    <string name="editor_sec_per_share">Seconds per share</string>
+    <string name="editor_ratio_preview">%1$s × %2$s s = %3$s</string>
+    <string name="builder_tempo_label">Tempo</string>
+
+    <!-- Practice Editor & Import/Export -->
+    <string name="editor_import_success">Практика успешно импортирована</string>
+    <string name="editor_import_error">Ошибка импорта практики</string>
+    <string name="editor_import_json">Импорт из JSON</string>
+    <string name="editor_import_hint">Вставьте JSON код вашей дыхательной практики ниже</string>
+    <string name="editor_import_pick_file">Выбрать файл</string>
+    <string name="editor_import_confirm">Импортировать</string>
+
+    <string name="editor_export_share_title">Поделиться практикой</string>
+    <string name="editor_export_json">Экспорт в JSON</string>
+    <string name="editor_copy_suffix">(Копия)</string>
+    <string name="editor_error_name_required">Введите название практики</string>
+    <string name="editor_error_phase_required">Хотя бы одна фаза должна быть больше 0</string>
+    <string name="editor_error_max_duration">Длительность фазы не может превышать 120 сек</string>
+    <string name="editor_test">Тест</string>
+    <string name="editor_save">Сохранить</string>
+    <string name="editor_title_edit">Редактирование практики</string>
+    <string name="editor_title_duplicate">Дублирование практики</string>
+    <string name="editor_title_new">Новая практика</string>
+    <string name="editor_live_preview">Предпросмотр</string>
+    <string name="editor_cycle_duration">Цикл: %1$s</string>
+    <string name="editor_total_summary">Всего: %1$s • %2$s</string>
+    <string name="editor_name_label">Название практики</string>
+    <string name="editor_name_hint">Например, Расслабляющий вечер...</string>
+    <string name="editor_description_label">Описание</string>
+    <string name="editor_description_hint">Коротко опишите эффект или назначение...</string>
+    <string name="editor_tag_label">Тэг / Категория</string>
+    <string name="editor_phases_title">Настройка фаз дыхания (сек)</string>
+    <string name="editor_phases_hint">Используйте кнопки шаг 0.1с / 1с для точной настройки</string>
+    <string name="editor_phase_inhale">Вдох</string>
+    <string name="editor_phase_hold_in">Задержка на вдохе</string>
+    <string name="editor_phase_exhale">Выдох</string>
+    <string name="editor_phase_hold_out">Задержка на выдохе</string>
+    <string name="editor_length_title">Режим длительности</string>
+    <string name="editor_length_by_cycles">По циклам</string>
+    <string name="editor_length_by_minutes">По времени (мин)</string>
+    <string name="editor_cd_decrease">Уменьшить</string>
+    <string name="editor_cd_increase">Увеличить</string>
+    <string name="editor_phase_skipped">Пропущено</string>
+    <string name="editor_step_minus_1s">-1с</string>
+    <string name="editor_step_minus_01s">-0.1с</string>
+    <string name="editor_step_plus_01s">+0.1с</string>
+    <string name="editor_step_plus_1s">+1с</string>
+
+    <!-- Practices -->
+    <string name="practice_box_title">Квадратное дыхание</string>
+    <string name="practice_box_subtitle">Квадрат 4-4-4-4</string>
+    <string name="practice_box_desc">Выравнивает ритм нервной системы за счёт четырёх равных фаз вдоха, задержки и выдоха.</string>
+    <string name="cue_nasal_diaphragm">Носом в живот</string>
+    <string name="cue_stillness_peak">Спокойная пауза</string>
+    <string name="cue_smooth_release">Плавный отпуск</string>
+    <string name="cue_empty_rest">Лёгкий покой</string>
+
+    <string name="practice_478_title">Дыхание 4-7-8</string>
+    <string name="practice_478_subtitle">Расслабляющий ритм 4-7-8</string>
+    <string name="practice_478_desc">Удлинённый выдох мягко успокаивает нервную систему, снимает напряжение и помогает уснуть.</string>
+    <string name="cue_quiet_inhale">Тихий вдох носом</string>
+    <string name="cue_calm_suspension">Мягкая задержка</string>
+    <string name="cue_whoosh_exhale">Плавный выдох ртом</string>
+    <string name="cue_reset">Сброс</string>
+
+    <string name="practice_kapalabhati_title">Kapalabhati</string>
+    <string name="practice_kapalabhati_subtitle">Активное очищение</string>
+    <string name="practice_kapalabhati_desc">Ритмичное дыхание животом с мягкой задержкой для ясности ума и свежести.</string>
+    <string name="cue_passive_expansion">Пассивный вдох</string>
+    <string name="cue_sharp_contraction">Быстрый выдох</string>
+    <string name="cue_gentle_recovery">Мягкое восстановление</string>
+    <string name="cue_soothe_core">Успокоение центра</string>
+
+    <string name="practice_coherent_title">Когерентное дыхание</string>
+    <string name="practice_coherent_subtitle">Резонансная частота</string>
+    <string name="practice_coherent_desc">Ровный ритм около 6 вдохов в минуту гармонизирует сердечный ритм и внутреннее равновесие.</string>
+    <string name="cue_smooth_inhalation">Плавный вдох</string>
+    <string name="cue_seamless_exhalation">Плавный выдох</string>
+
+    <string name="practice_diaphragmatic_title">Диафрагмальное дыхание</string>
+    <string name="practice_diaphragmatic_subtitle">Базовая опора</string>
+    <string name="practice_diaphragmatic_desc">Глубокое дыхание животом мягко активирует блуждающий нерв и снимает телесные зажимы.</string>
+    <string name="cue_belly_expands">Живот расширяется</string>
+    <string name="cue_gentle_hold">Мягкая задержка</string>
+    <string name="cue_soft_sink">Свободный выдох</string>
+    <string name="cue_rest">Покой</string>
+
+    <string name="practice_nadi_title">Попеременное дыхание ноздрями</string>
+    <string name="practice_nadi_subtitle">Nadi Shodhana 4-4-6-2</string>
+    <string name="practice_nadi_desc">Спокойное поочерёдное дыхание через левую и правую ноздри для баланса и ясности.</string>
+    <string name="cue_alternate_inhale">Через одну ноздрю</string>
+    <string name="cue_alternate_exhale">Через другую ноздрю</string>
+
+    <!-- Builder Screen -->
+    <string name="builder_title">Конструктор цепочки</string>
+    <string name="builder_estimated_flow">Общая длительность</string>
+    <string name="builder_start_session">Начать практику</string>
+    <string name="builder_flow_sequence">Последовательность</string>
+    <string name="builder_customize_hint">Измените порядок или паузы</string>
+    <string name="builder_empty_title">Цепочка практик пуста</string>
+    <string name="builder_empty_subtitle">Вернитесь в библиотеку, чтобы выбрать дыхательные техники.</string>
+    <string name="builder_select_practices">Выбрать практики</string>
+    <string name="builder_pause_between">Пауза между практиками</string>
+    <string name="builder_seamless">Без паузы</string>
+    <string name="builder_soft_bell">Колокольчик</string>
+    <string name="builder_pause_seconds_value">%1$s сек • %2$s</string>
+    <string name="builder_zero_seconds_value">0 сек • %1$s</string>
+    <string name="builder_cd_reorder">Переместить</string>
+    <string name="builder_cd_move_up">Вверх</string>
+    <string name="builder_cd_move_down">Вниз</string>
+
+    <!-- Player Screen -->
+    <string name="player_title">Дыхательная сессия</string>
+    <string name="player_practice_progress">%1$s из %2$s: %3$s</string>
+    <string name="player_cycle_progress">Цикл %1$s из %2$s</string>
+    <string name="player_timer_format">%1$s / %2$s</string>
+    <string name="player_up_next">Далее: %1$s (%2$s)</string>
+    <string name="player_soft_bell_transition">Мягкий колокольчик</string>
+    <string name="player_phase_chip">%1$s %2$s сек</string>
+    <string name="player_acoustic_resonance">Звуковой фон</string>
+    <string name="player_open_mixer">Микшер звуков</string>
+    <string name="player_sound_muted">Звук выключен</string>
+    <string name="player_sound_summary">%1$s • %2$s</string>
+
+    <!-- Routines Screen -->
+    <string name="routines_subtitle">Мои программы</string>
+    <string name="routines_title">Сохранённые цепочки</string>
+    <string name="routines_new_chain">Цепочка</string>
+    <string name="routines_search_hint">Поиск программ…</string>
+    <string name="routines_filter_all">Все программы</string>
+    <string name="routines_filter_morning">Утренняя бодрость</string>
+    <string name="routines_filter_sleep">Перед сном</string>
+    <string name="routines_filter_breaks">Короткие паузы</string>
+    <string name="routines_edit_chain">Изменить</string>
+    <string name="routines_quick_start">Начать</string>
+    <string name="routines_streak_favorite">Избранное серии</string>
+    <string name="routines_meta_format">%1$s • %2$s</string>
+    <string name="routines_last_practiced">Последний раз: %1$s</string>
+    <string name="routines_saved_custom_title">Моя программа (%1$s)</string>
+    <string name="routines_saved_custom_subtitle">Создано из конструктора цепочки</string>
+    <string name="routines_saved_snackbar">Программа сохранена</string>
+
+    <!-- Sample Routines -->
+    <string name="routine_evening_title">Вечернее расслабление и сон</string>
+    <string name="routine_evening_subtitle">Мягкое замедление перед сном с глубоким выдохом.</string>
+    <string name="routine_evening_transition">Пауза 5 сек с колокольчиком</string>
+    <string name="routine_morning_title">Утренняя энергия</string>
+    <string name="routine_morning_subtitle">Мягкое пробуждение и настройка ровного ритма.</string>
+    <string name="routine_morning_transition">Без паузы</string>
+    <string name="routine_afternoon_title">Дневная перезагрузка</string>
+    <string name="routine_afternoon_subtitle">Быстрое снятие напряжения между делами.</string>
+    <string name="routine_afternoon_transition">Пауза 3 сек</string>
+    <string name="routine_meditation_title">Перед медитацией</string>
+    <string name="routine_meditation_subtitle">Очищение внимания и подготовка к тихому созерцанию.</string>
+    <string name="routine_meditation_transition">Пауза 5 сек с колокольчиком</string>
+
+    <!-- Complete Screen -->
+    <string name="complete_sanctuary">Пространство тишины</string>
+    <string name="complete_title">Сессия завершена</string>
+    <string name="complete_default_subtitle">Вечерняя последовательность выполнена в спокойном ритме.</string>
+    <string name="complete_mindful_subtitle">Практика завершена в ровном и спокойном дыхании.</string>
+    <string name="complete_breath_time">Время дыхания</string>
+    <string name="complete_target_achieved">Цель достигнута</string>
+    <string name="complete_deep_cycles">Глубокие циклы</string>
+    <string name="complete_avg_exhale">Ср. выдох: %1$s сек</string>
+    <string name="complete_personal_best">Личный рекорд!</string>
+    <string name="complete_streak_desc">Ваша самая длинная серия осознанного дыхания.</string>
+    <string name="complete_breakdown_title">Состав сессии</string>
+    <string name="complete_pacing_acc">%1$s%% точность</string>
+    <string name="complete_return_library">Вернуться в библиотеку</string>
+    <string name="complete_date_label">Завершено: %1$s</string>
+    <string name="complete_item_details">%1$s • %2$s (%3$s)</string>
+    <string name="cd_verified">Подтверждено</string>
+
+    <!-- Sound Library -->
+    <string name="sound_silence">Тишина</string>
+    <string name="sound_bowl_136">Тибетская чаша 136,1 Гц (Ом)</string>
+    <string name="sound_bowl_174">Тибетская чаша 174 Гц</string>
+    <string name="sound_bowl_220">Тибетская чаша 220 Гц</string>
+    <string name="sound_bowl_256">Тибетская чаша 256 Гц</string>
+    <string name="sound_bowl_432">Тибетская чаша 432 Гц</string>
+    <string name="sound_soft_pad">Мягкий пэд</string>
+    <string name="sound_ocean">Океан</string>
+    <string name="sound_rain">Дождь</string>
+    <string name="sound_wind_chimes">Поющие колокольчики</string>
+
+    <!-- Sound Mixer Screen -->
+    <string name="sound_mixer_title">Микшер звуков</string>
+    <string name="sound_mixer_subtitle">Синтезированные звуки по фазам дыхания</string>
+    <string name="mixer_phase_inhale">Вдох</string>
+    <string name="mixer_phase_hold">Задержка / Пауза</string>
+    <string name="mixer_phase_exhale">Выдох</string>
+    <string name="mixer_select_sound">Звук фазы</string>
+    <string name="mixer_volume_label">Громкость</string>
+    <string name="mixer_percent_value">%1$s%%</string>
+    <string name="mixer_preview_play">Прослушать</string>
+    <string name="mixer_preview_stop">Стоп</string>
+    <string name="mixer_master_volume">Общая громкость</string>
+    <string name="mixer_bell_volume">Колокольчик</string>
+    <string name="mixer_bell_hint">Звучит только при переходе между практиками</string>
+    <string name="mixer_crossfade_label">Кроссфейд между фазами</string>
+    <string name="mixer_crossfade_ms">%1$s мс</string>
+    <string name="mixer_mute_all">Выключить звук</string>
+    <string name="mixer_mix_other_apps">Смешивать с другими приложениями</string>
+    <string name="mixer_mix_other_apps_hint">Не перехватывать аудиофокус у музыки и подкастов</string>
+    <string name="mixer_scope_section">Область применения</string>
+    <string name="mixer_apply_all">Применять ко всем практикам</string>
+    <string name="mixer_apply_all_hint">Единый звуковой профиль для всех техник</string>
+    <string name="mixer_per_practice_override">Настройка для отдельной практики</string>
+    <string name="mixer_practice_selector">Выберите практику</string>
+    <string name="mixer_override_switch">Свои звуки для этой практики</string>
+    <string name="mixer_override_active_badge">Свои звуки</string>
+    <string name="mixer_reset_override">Сбросить переопределение</string>
+    <string name="mixer_editing_global">Настройка для всех практик</string>
+    <string name="mixer_editing_practice">Настройка для: %1$s</string>
+    <string name="sound_cache_preparing">Подготовка звуков (%1$s из %2$s)…</string>
+
+    <!-- Foreground Service & Notifications -->
+    <string name="notification_channel_name">Воспроизведение дыхания</string>
+    <string name="notification_channel_desc">Поддерживает звуки и таймер при выключенном экране</string>
+    <string name="notification_title_session">%1$s — %2$s</string>
+    <string name="notification_text_phase">%1$s • %2$s сек</string>
+    <string name="notification_text_paused">Сессия на паузе</string>
+    <string name="notification_text_transition">Переход • %1$s сек</string>
+
+    <!-- Durations & Locale Formatting -->
+    <string name="duration_min_short">%1$s мин</string>
+    <string name="duration_sec_short">%1$s сек</string>
+    <string name="duration_min_sec">%1$s мин %2$s сек</string>
+    <string name="duration_total_flow">%1$s мин всего</string>
+    <string name="label_level_dot">•  %1$s</string>
+
+    <!-- Legacy MainScreen template strings -->
+    <string name="main_error_loading">Ошибка загрузки: %1$s</string>
+    <string name="main_greeting">Здравствуйте, %1$s!</string>
+
+    <!-- Plurals -->
+    <plurals name="cycles_count">
+        <item quantity="one">%1$d цикл</item>
+        <item quantity="few">%1$d цикла</item>
+        <item quantity="many">%1$d циклов</item>
+        <item quantity="other">%1$d цикла</item>
+    </plurals>
+
+    <plurals name="practices_count">
+        <item quantity="one">%1$d практика</item>
+        <item quantity="few">%1$d практики</item>
+        <item quantity="many">%1$d практик</item>
+        <item quantity="other">%1$d практики</item>
+    </plurals>
+
+    <plurals name="practices_in_sequence_count">
+        <item quantity="one">%1$d практика в цепочке</item>
+        <item quantity="few">%1$d практики в цепочке</item>
+        <item quantity="many">%1$d практик в цепочке</item>
+        <item quantity="other">%1$d практики в цепочке</item>
+    </plurals>
+
+    <plurals name="minutes_count">
+        <item quantity="one">%1$d минута</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+        <item quantity="other">%1$d минуты</item>
+    </plurals>
+
+    <plurals name="days_streak_count">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <plurals name="selected_count">
+        <item quantity="one">Выбрана %1$d</item>
+        <item quantity="few">Выбрано %1$d</item>
+        <item quantity="many">Выбрано %1$d</item>
+        <item quantity="other">Выбрано %1$d</item>
+    </plurals>
+
+    <plurals name="times_practiced_count">
+        <item quantity="one">Выполнено %1$d раз</item>
+        <item quantity="few">Выполнено %1$d раза</item>
+        <item quantity="many">Выполнено %1$d раз</item>
+        <item quantity="other">Выполнено %1$d раза</item>
+    </plurals>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer soft breathing aura -->
+    <path
+        android:fillColor="#3300B4D8"
+        android:pathData="M54,54m-34,0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0" />
+    <path
+        android:fillColor="#4D48CAE4"
+        android:pathData="M54,54m-25,0a25,25 0 1,0 50,0a25,25 0 1,0 -50,0" />
+
+    <!-- Serene lotus / breath wave motif -->
+    <path
+        android:fillColor="#FF00B4D8"
+        android:pathData="M54,34 C44,48 40,58 54,74 C68,58 64,48 54,34 Z" />
+    <path
+        android:fillColor="#FFE9C46A"
+        android:pathData="M54,40 C47,51 44,58 54,70 C64,58 61,51 54,40 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,47 C50,54 48,59 54,66 C60,59 58,54 54,47 Z" />
+</vector>
